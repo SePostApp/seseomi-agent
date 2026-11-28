@@ -362,6 +362,8 @@
       .key-row { display: flex; gap: 8px; }
       .key-row input { flex: 1; min-width: 0; }
       .key-row .btn { flex: none; }
+      .preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
+      .preset-chip.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
       .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       .test-result { font-size: 13px; margin-top: 8px; min-height: 20px; line-height: 1.5; word-break: break-word; }
       .test-result.ok { color: var(--ok); }
@@ -479,7 +481,7 @@
         <div class="agent-list" id="agentList"></div>
         <div class="side-foot">
           <button class="btn primary" id="addAgentBtn" type="button">+ Tambah Agent</button>
-          <p class="side-note">Klik <b>Atur</b> pada agent untuk mengisi API key-nya sendiri. Endpoint harus kompatibel OpenAI (<span class="mono">/v1/chat/completions</span>) — bisa OpenAI, OpenRouter, Groq, Together, atau server lokal seperti LM Studio / Ollama.</p>
+          <p class="side-note">Klik <b>Atur</b> pada agent untuk mengisi API key-nya sendiri. Endpoint harus kompatibel OpenAI (<span class="mono">/v1/chat/completions</span>) — bisa OpenAI, Packet AI, OpenRouter, Groq, Together, atau server lokal seperti LM Studio / Ollama. Di panel Atur ada preset Packet AI yang langsung mengisi base URL dan model DeepSeek-nya.</p>
         </div>
       </aside>
 
@@ -554,6 +556,16 @@
             <button class="btn" id="toggleKeyBtn" type="button">Lihat</button>
           </div>
           <div class="hint">Kosongkan untuk mode simulasi (balasan contoh lokal, bukan AI sungguhan).</div>
+        </div>
+        <div class="field">
+          <label>Preset provider</label>
+          <div class="preset-row" role="group" aria-label="Preset provider">
+            <button type="button" class="chip preset-chip" data-preset="openai">OpenAI</button>
+            <button type="button" class="chip preset-chip" data-preset="packet">Packet AI · DeepSeek</button>
+            <button type="button" class="chip preset-chip" data-preset="openrouter">OpenRouter</button>
+            <button type="button" class="chip preset-chip" data-preset="groq">Groq</button>
+          </div>
+          <div class="hint" id="presetHint">Pilih preset untuk mengisi Base URL dan Model otomatis — API key tetap Anda isi sendiri pada kolom di atas.</div>
         </div>
         <div class="row-2">
           <div class="field">
@@ -941,6 +953,40 @@
         runResponders(responders);
       }
 
+      /* ================= Preset provider (kompatibel OpenAI) ================= */
+      var PRESETS = {
+        openai:     { label: "OpenAI",     baseUrl: "https://api.openai.com/v1",        model: "gpt-4o-mini" },
+        packet:     { label: "Packet AI",  baseUrl: "https://api.packet.ai/v1",         model: "deepseek-ai-deepseek-v4-1-flash-1017" },
+        openrouter: { label: "OpenRouter", baseUrl: "https://openrouter.ai/api/v1",     model: "openai/gpt-4o-mini" },
+        groq:       { label: "Groq",       baseUrl: "https://api.groq.com/openai/v1",   model: "llama-3.3-70b-versatile" }
+      };
+      function presetKeyFor(baseUrl, model) {
+        for (var k in PRESETS) {
+          if (PRESETS[k].baseUrl === baseUrl && PRESETS[k].model === model) return k;
+        }
+        return null;
+      }
+      function markPreset() {
+        var key = presetKeyFor($("fBase").value.trim(), $("fModel").value.trim());
+        document.querySelectorAll(".preset-chip").forEach(function (c) {
+          c.classList.toggle("on", c.getAttribute("data-preset") === key);
+        });
+      }
+      function applyPreset(key) {
+        var p = PRESETS[key];
+        if (!p) return;
+        $("fBase").value = p.baseUrl;
+        $("fModel").value = p.model;
+        markPreset();
+        var hint = $("presetHint");
+        if (key === "packet") {
+          hint.textContent = "Packet AI aktif — sama seperti contoh Python (OpenAI client): base_url \"https://api.packet.ai/v1\", model \"deepseek-ai-deepseek-v4-1-flash-1017\". Tinggal isi API key Packet Anda pada kolom API key di atas, lalu Uji koneksi.";
+        } else {
+          hint.textContent = "Preset " + p.label + " diterapkan: Base URL dan Model sudah terisi. Isi API key " + p.label + " Anda pada kolom API key di atas, lalu Uji koneksi.";
+        }
+        $("fKey").focus();
+      }
+
       /* ================= Editor agent ================= */
       function openEditor(id) {
         var a = agentById(id);
@@ -957,6 +1003,8 @@
         $("fSystem").value = a.system;
         $("testResult").textContent = "";
         $("testResult").className = "test-result";
+        $("presetHint").textContent = "Pilih preset untuk mengisi Base URL dan Model otomatis — API key tetap Anda isi sendiri pada kolom di atas.";
+        markPreset();
         setSwitch(a.active);
         $("overlay").classList.add("open");
       }
@@ -1032,6 +1080,11 @@
         if (isDrawerMode()) closeSidebar();
         openEditor(a.id);
       });
+      document.querySelectorAll(".preset-chip").forEach(function (c) {
+        c.addEventListener("click", function () { applyPreset(c.getAttribute("data-preset")); });
+      });
+      $("fBase").addEventListener("input", markPreset);
+      $("fModel").addEventListener("input", markPreset);
       $("toggleKeyBtn").addEventListener("click", function () {
         var f = $("fKey");
         var show = f.type === "password";
