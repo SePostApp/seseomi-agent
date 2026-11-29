@@ -531,7 +531,7 @@
         </div>
         <div class="side-foot">
           <button class="btn primary" id="addAgentBtn" type="button">+ Tambah Agent</button>
-          <p class="side-note">Klik <b>Atur</b> di meja agent untuk mengisi API key-nya sendiri. Endpoint harus kompatibel OpenAI (<span class="mono">/v1/chat/completions</span>) — bisa OpenAI, Packet AI, OpenRouter, Groq, Together, atau server lokal seperti LM Studio / Ollama. Di panel Atur ada preset Packet AI yang langsung mengisi base URL dan model DeepSeek-nya.</p>
+          <p class="side-note">Klik <b>Atur</b> di meja agent untuk mengisi API key-nya sendiri. Endpoint harus kompatibel OpenAI (<span class="mono">/v1/chat/completions</span>) — bisa OpenAI, Packet AI, OpenRouter, Groq, Together, atau server lokal seperti LM Studio / Ollama. Di panel Atur ada preset Packet AI yang langsung mengisi base URL dan model DeepSeek-nya. Kalau provider memblokir akses langsung dari browser, isi kolom Relay Cloudflare di panel Atur — panggilan API diteruskan lewat relay kantor ini.</p>
         </div>
       </aside>
 
@@ -588,7 +588,7 @@
       <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
         <div class="sheet-handle" aria-hidden="true"></div>
         <h2 id="sheetTitle">Atur Agent</h2>
-        <p class="desc">Setiap agent punya API key dan modelnya sendiri. API key hanya tersimpan di memori halaman ini — hilang saat halaman ditutup, dan tidak dikirim ke mana pun selain endpoint yang Anda isi.</p>
+        <p class="desc">Setiap agent punya API key dan modelnya sendiri. API key hanya tersimpan di memori halaman ini — hilang saat halaman ditutup. Kalau kolom Relay diisi, key diteruskan lewat relay Cloudflare Anda sendiri ke endpoint yang Anda isi, dan tidak disimpan di relay.</p>
         <div class="row-2">
           <div class="field">
             <label for="fName">Nama agent</label>
@@ -626,6 +626,11 @@
             <label for="fModel">Model</label>
             <input type="text" id="fModel" class="mono" autocomplete="off" placeholder="gpt-4o-mini" />
           </div>
+        </div>
+        <div class="field">
+          <label for="fRelay">Relay Cloudflare (opsional)</label>
+          <input type="text" id="fRelay" class="mono" autocomplete="off" inputmode="url" placeholder="https://seseomi-agent-relay.riorizky777.workers.dev" />
+          <div class="hint">Sudah terisi relay kantor ini. Kalau dikosongkan, halaman memanggil API langsung dari browser — bisa gagal kalau provider memblokir akses browser (mis. Packet AI). Relay hanya meneruskan, tidak menyimpan API key.</div>
         </div>
         <div class="field">
           <label for="fSystem">Instruksi agent (system prompt)</label>
@@ -931,19 +936,30 @@
         });
         return msgs;
       }
+      var relayUrl = "https://seseomi-agent-relay.riorizky777.workers.dev";
       function callAgentApi(agent) {
-        var url = agent.baseUrl.replace(/\/+$/, "") + "/chat/completions";
-        return fetch(url, {
-          method: "POST",
-          headers: {
+        var payload = {
+          model: agent.model,
+          messages: buildApiMessages(agent),
+          temperature: 0.7
+        };
+        var url, headers, body;
+        if (relayUrl) {
+          url = relayUrl.replace(/\/+$/, "") + "/v1/chat/completions";
+          headers = { "Content-Type": "application/json" };
+          body = JSON.stringify(Object.assign({ baseUrl: agent.baseUrl, apiKey: agent.apiKey }, payload));
+        } else {
+          url = agent.baseUrl.replace(/\/+$/, "") + "/chat/completions";
+          headers = {
             "Content-Type": "application/json",
             "Authorization": "Bearer " + agent.apiKey
-          },
-          body: JSON.stringify({
-            model: agent.model,
-            messages: buildApiMessages(agent),
-            temperature: 0.7
-          })
+          };
+          body = JSON.stringify(payload);
+        }
+        return fetch(url, {
+          method: "POST",
+          headers: headers,
+          body: body
         }).then(function (res) {
           return res.text().then(function (raw) {
             if (!res.ok) {
@@ -959,8 +975,13 @@
         });
       }
       function testConnection(agent) {
-        var url = agent.baseUrl.replace(/\/+$/, "") + "/models";
-        return fetch(url, { headers: { "Authorization": "Bearer " + agent.apiKey } })
+        var url, headers = { "Authorization": "Bearer " + agent.apiKey };
+        if (relayUrl) {
+          url = relayUrl.replace(/\/+$/, "") + "/v1/models?baseUrl=" + encodeURIComponent(agent.baseUrl);
+        } else {
+          url = agent.baseUrl.replace(/\/+$/, "") + "/models";
+        }
+        return fetch(url, { headers: headers })
           .then(function (res) {
             if (!res.ok) throw new Error("HTTP " + res.status);
             return res.json().then(function (j) {
@@ -1086,6 +1107,7 @@
         $("toggleKeyBtn").textContent = "Lihat";
         $("fBase").value = a.baseUrl;
         $("fModel").value = a.model;
+        $("fRelay").value = relayUrl;
         $("fSystem").value = a.system;
         $("testResult").textContent = "";
         $("testResult").className = "test-result";
@@ -1106,6 +1128,7 @@
         a.role = $("fRole").value.trim() || a.role;
         a.apiKey = $("fKey").value.trim();
         a.baseUrl = $("fBase").value.trim() || "https://api.openai.com/v1";
+        relayUrl = $("fRelay").value.trim();
         a.model = $("fModel").value.trim() || "gpt-4o-mini";
         a.system = $("fSystem").value;
         a.active = $("activeSwitch").dataset.on === "1";
