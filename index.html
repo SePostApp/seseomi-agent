@@ -141,12 +141,6 @@
       .side-head { padding: 16px 18px 12px; flex: none; }
       .side-head h1 { font-size: clamp(18px, 2vw, 20px); margin: 0 0 4px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
       .side-head p { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
-      .side-stats { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
-      .stat {
-        background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
-        padding: 5px 11px; font-size: 12px; font-weight: 600; color: var(--ink-soft); white-space: nowrap;
-      }
-      .stat b { color: var(--ink); }
       /* ============ OFFICE FLOOR ============ */
       .office-clock { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12.5px; color: var(--ink-soft); font-weight: 600; flex-wrap: wrap; }
       .office-clock .lamp { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); flex: none; }
@@ -157,48 +151,59 @@
         overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
         scrollbar-width: thin;
       }
-      .leader-desk {
-        display: flex; gap: 11px; align-items: center;
-        background: var(--panel); border: 1px solid var(--accent); border-radius: var(--radius);
-        padding: 12px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+      /* ============ KANTOR ISOMETRIK (SVG) ============ */
+      .scene-wrap {
+        background: linear-gradient(180deg, #e9f4ed, #d9ecdf);
+        border: 1px solid var(--line); border-radius: 16px;
+        padding: 8px 6px 2px; margin-bottom: 12px;
       }
-      .leader-desk .avatar { background: var(--bubble-me); }
-      .floor-label { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); margin: 0 2px 8px; }
-      .floor {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
-        background:
-          linear-gradient(color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
-          linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
-          var(--panel-3);
-        background-size: 26px 26px, 26px 26px, auto;
-        border: 1px solid var(--line); border-radius: 16px; padding: 10px;
+      #officeSvg { display: block; width: 100%; height: auto; }
+      .svg-name {
+        font-size: 10px; font-weight: 800; fill: #2f4f43; text-anchor: middle;
+        paint-order: stroke; stroke: #e9f4ec; stroke-width: 3.5px; stroke-linejoin: round;
       }
-      .desk {
-        background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-        padding: 10px; box-shadow: var(--shadow-sm); cursor: pointer; min-width: 0;
-        display: flex; flex-direction: column; gap: 7px;
-        border-bottom: 4px solid color-mix(in srgb, var(--line) 70%, var(--ink-faint));
-      }
-      .desk:hover { border-color: var(--ink-faint); }
-      .desk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-      .desk.off { opacity: .55; box-shadow: none; cursor: default; }
-      .desk.busy { border-color: var(--accent); border-bottom-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-sm); }
-      .desk-head { display: flex; gap: 9px; align-items: center; min-width: 0; }
-      .desk-head .avatar { width: 40px; height: 40px; border-radius: 11px; font-size: 14px; }
-      .dmeta { min-width: 0; flex: 1; }
-      .dmeta .nm { font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .dmeta .rl { color: var(--ink-soft); font-size: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-      .desk-status { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; line-height: 1.4; }
+      .svg-initials { font-size: 10.5px; font-weight: 800; fill: #ffffff; text-anchor: middle; }
+      .svg-desk { cursor: pointer; }
+      .svg-desk.off { cursor: default; }
+      .svg-desk .desk-hit { fill: #ffffff; fill-opacity: 0; stroke: transparent; stroke-width: 2; }
+      .svg-desk:focus { outline: none; }
+      .svg-desk:focus .desk-hit { stroke: var(--accent); }
+      .svg-desk .svg-ring { opacity: 0; }
+      .svg-desk.busy .svg-ring { opacity: 1; }
+      .svg-dot { fill: #2fbf71; }
+      .svg-dot.busy { fill: #f08c1e; animation: lampPulse 1s ease-in-out infinite; }
+      .svg-dot.off { fill: #9aa7a3; }
       .lamp { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
       .lamp.busy { background: var(--accent); animation: lampPulse 1s ease-in-out infinite; }
       .lamp.off { background: var(--ink-faint); }
       @keyframes lampPulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
-      .desk-task { font-size: 12px; color: var(--ink-soft); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-      .desk-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; }
-      .desk-model { font-size: 11px; color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-      .desk-foot .badge { margin-top: 0; }
-      .desk-foot .btn.small { min-height: 34px; padding: 4px 12px; font-size: 12px; margin-left: auto; }
-      @media (prefers-reduced-motion: reduce) { .lamp.busy { animation: none; } }
+      @media (prefers-reduced-motion: reduce) { .lamp.busy, .svg-dot.busy, .avatar .dot.busy { animation: none; } }
+      .avatar .dot.busy { animation: lampPulse 1s ease-in-out infinite; }
+
+      /* ============ WHO IS DOING WHAT ============ */
+      .who-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 6px; box-shadow: var(--shadow-sm); }
+      .who-title { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin: 0 2px 4px; }
+      .who-row { display: flex; gap: 10px; align-items: flex-start; padding: 9px 2px; border-top: 1px solid var(--line); }
+      .who-row.clickable { cursor: pointer; }
+      .who-row .avatar { width: 38px; height: 38px; border-radius: 11px; font-size: 13px; margin-top: 1px; }
+      .who-meta { flex: 1; min-width: 0; }
+      .who-name { font-weight: 700; font-size: 13.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .who-name .who-role { font-weight: 500; color: var(--ink-soft); font-size: 12px; }
+      .who-status { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; line-height: 1.4; margin-top: 1px; }
+      .who-task { font-size: 11.5px; color: var(--ink-soft); line-height: 1.45; margin-top: 1px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+      .who-side { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: none; }
+      .who-side .badge { margin-top: 0; }
+      .who-side .btn.small { min-height: 36px; padding: 4px 12px; font-size: 12px; }
+
+      /* ============ BAR STATISTIK ============ */
+      .stats-bar {
+        display: flex; background: var(--panel); border: 1px solid var(--line);
+        border-radius: 14px; box-shadow: var(--shadow-sm); margin-bottom: 12px; overflow: hidden;
+      }
+      .stats-bar .sb { flex: 1 1 0; text-align: center; padding: 10px 4px 9px; min-width: 0; }
+      .stats-bar .sb + .sb { border-left: 1px solid var(--line); }
+      .stats-bar .sb b { display: block; font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+      .stats-bar .sb span { display: block; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); margin-top: 2px; line-height: 1.35; }
       .avatar {
         width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
         color: #fff; font-weight: 800; font-size: 15px; line-height: 1; position: relative; flex: none;
@@ -421,7 +426,6 @@
       @media (max-width: 1100px) and (min-width: 901px) {
         :root { --sidebar-w: 336px; }
         .side-head p { font-size: 12.5px; }
-        .floor { grid-template-columns: 1fr; }
       }
 
       @keyframes drawerIn { from { transform: translateX(-16px); opacity: .4; } to { transform: translateX(0); opacity: 1; } }
@@ -467,7 +471,6 @@
 
       /* HP kecil <= 480px */
       @media (max-width: 480px) {
-        .floor { grid-template-columns: 1fr; padding: 8px; }
         .row-2 { grid-template-columns: 1fr; gap: 0; }
         .msg { max-width: 94%; gap: 8px; }
         .msg .avatar { width: 32px; height: 32px; border-radius: 9px; font-size: 12px; }
@@ -511,23 +514,129 @@
           <h1>Kantor Virtual Agent</h1>
           <p>Kantor simulasi desk trading — Anda duduk di meja Leader, para agent bekerja di mejanya masing-masing sesuai peran di pasar. Fokus utama XAUUSD, bisa juga untuk pasar lain. Klik meja agent untuk memanggilnya.</p>
           <div class="office-clock"><span class="lamp" aria-hidden="true"></span> Kantor buka · <span class="mono" id="officeClock">--:--:--</span> WIB</div>
-          <div class="side-stats">
-            <span class="stat"><b id="statAgents">5</b> agent</span>
-            <span class="stat"><b id="statApi">0</b> pakai API key</span>
-            <span class="stat"><b id="statSim">5</b> mode simulasi</span>
-          </div>
         </div>
         <div class="office-scroll">
-          <div class="leader-desk">
-            <div class="avatar" aria-hidden="true">L<span class="dot"></span></div>
-            <div class="dmeta">
-              <div class="nm">Anda — Leader</div>
-              <div class="rl">Meja Leader · memimpin desk dari sini</div>
-            </div>
-            <span class="badge api">Online</span>
+          <div class="scene-wrap">
+            <svg id="officeSvg" viewBox="0 0 400 380" role="img" aria-label="Kantor isometrik: ruang kaca Leader di belakang dengan papan KANTOR AGENT, deretan meja kubikel agent, pantry, dan lounge">
+              <defs>
+                <linearGradient id="winGlow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffc98a" />
+                  <stop offset="1" stop-color="#ff9e57" />
+                </linearGradient>
+                <clipPath id="floorClip"><polygon points="200,118 390,190 200,318 10,190" /></clipPath>
+              </defs>
+              <ellipse cx="200" cy="332" rx="184" ry="15" fill="rgba(43,74,58,.16)" />
+              <!-- Dinding kiri & kanan (krem) -->
+              <polygon points="10,190 10,88 200,24 200,118" fill="#f7efdd" />
+              <polygon points="200,24 390,88 390,190 200,118" fill="#f0e5cd" />
+              <!-- Jendela cahaya oranye hangat di dinding kanan -->
+              <g stroke="#fffdf6" stroke-width="3">
+                <polygon points="211,28 257,44 257,98 211,82" fill="url(#winGlow)" />
+                <polygon points="271,48 317,64 317,118 271,102" fill="url(#winGlow)" />
+                <polygon points="330,69 376,85 376,139 330,123" fill="url(#winGlow)" />
+              </g>
+              <g stroke="rgba(255,253,246,.85)" stroke-width="2">
+                <line x1="234" y1="36" x2="234" y2="90" />
+                <line x1="211" y1="55" x2="257" y2="71" />
+                <line x1="294" y1="56" x2="294" y2="110" />
+                <line x1="271" y1="75" x2="317" y2="91" />
+                <line x1="353" y1="77" x2="353" y2="131" />
+                <line x1="330" y1="96" x2="376" y2="112" />
+              </g>
+              <!-- Papan KANTOR AGENT di dinding kiri -->
+              <polygon points="66,70 163,37 163,71 66,104" fill="#fffdf4" stroke="#ddd0b2" stroke-width="1.5" />
+              <text transform="translate(73,86) rotate(-19)" font-size="10.5" font-weight="800" letter-spacing="1" fill="#38604f">KANTOR AGENT</text>
+              <g transform="translate(74,93) rotate(-19)">
+                <rect width="7" height="7" fill="#f2a33c" /><rect x="11" width="7" height="7" fill="#69a88f" /><rect x="22" width="7" height="7" fill="#5b8e7d" /><rect x="33" width="7" height="7" fill="#e07856" />
+              </g>
+              <!-- Jam dinding -->
+              <circle cx="298" cy="128" r="7.5" fill="#fffdf6" stroke="#8a9a90" stroke-width="1.5" />
+              <line x1="298" y1="128" x2="298" y2="123" stroke="#44554c" stroke-width="1.5" />
+              <line x1="298" y1="128" x2="302" y2="130" stroke="#44554c" stroke-width="1.5" />
+              <!-- Lantai isometrik -->
+              <polygon points="200,118 390,190 200,318 10,190" fill="#ecdcbd" />
+              <g clip-path="url(#floorClip)" stroke="rgba(150,118,64,.15)" stroke-width="1">
+                <line x1="105" y1="154" x2="295" y2="282" />
+                <line x1="152" y1="136" x2="342" y2="264" />
+                <line x1="58" y1="172" x2="248" y2="300" />
+                <line x1="295" y1="154" x2="105" y2="282" />
+                <line x1="248" y1="136" x2="58" y2="264" />
+                <line x1="342" y1="172" x2="152" y2="300" />
+              </g>
+              <polygon points="200,118 390,190 200,318 10,190" fill="none" stroke="rgba(120,90,50,.25)" stroke-width="1.5" />
+              <!-- Rak buku di dinding kiri -->
+              <g>
+                <polygon points="40,128 86,146 98,138 52,120" fill="#cf9a58" />
+                <polygon points="40,128 86,146 86,188 40,170" fill="#9c6b32" />
+                <polygon points="86,146 98,138 98,180 86,188" fill="#7d5225" />
+                <polygon points="45,137 50,139 50,165 45,163" fill="#d95f4b" />
+                <polygon points="52,140 57,142 57,168 52,166" fill="#3f7fbf" />
+                <polygon points="59,142 64,144 64,170 59,168" fill="#e0a83c" />
+                <polygon points="66,145 71,147 71,173 66,171" fill="#5da271" />
+                <polygon points="73,148 78,150 78,176 73,174" fill="#7c5cbf" />
+              </g>
+              <!-- Ruang kaca Leader -->
+              <g>
+                <polygon points="200,118 264,150 200,182 136,150" fill="rgba(255,255,255,.20)" />
+                <polygon points="136,150 200,118 200,70 136,102" fill="rgba(186,224,213,.30)" stroke="rgba(104,148,136,.6)" stroke-width="1" />
+                <polygon points="200,118 264,150 264,102 200,70" fill="rgba(186,224,213,.22)" stroke="rgba(104,148,136,.6)" stroke-width="1" />
+                <line x1="136" y1="102" x2="136" y2="150" stroke="rgba(104,148,136,.6)" stroke-width="1.5" />
+                <line x1="264" y1="102" x2="264" y2="150" stroke="rgba(104,148,136,.6)" stroke-width="1.5" />
+                <polygon points="184,118 216,118 216,134 184,134" fill="#5d4126" />
+                <polygon points="166,148 200,132 234,148 200,164" fill="#8a5a2b" />
+                <polygon points="166,148 200,164 200,176 166,160" fill="#6f4520" />
+                <polygon points="200,164 234,148 234,160 200,176" fill="#7d5225" />
+                <polygon points="193,139 207,145 207,151 193,145" fill="#d7dee2" stroke="#546e7a" stroke-width="0.75" />
+                <circle cx="200" cy="100" r="15" fill="#1f4e79" stroke="#ffffff" stroke-width="2.5" />
+                <text x="200" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">L</text>
+                <circle cx="211" cy="109" r="4.5" fill="#2fbf71" stroke="#ffffff" stroke-width="1.5" />
+                <text x="200" y="171" text-anchor="middle" font-size="7.5" font-weight="700" letter-spacing="1" fill="#f0d9a8">LEADER</text>
+              </g>
+              <!-- Pantry di dinding kanan -->
+              <g>
+                <polygon points="322,150 368,166 368,182 322,166" fill="#33523f" />
+                <text transform="translate(327,166) rotate(19)" font-size="8.5" font-weight="700" letter-spacing="2" fill="#eaf3ec">PANTRY</text>
+                <polygon points="310,206 354,184 378,196 334,218" fill="#e0cda6" />
+                <polygon points="310,206 334,218 334,238 310,226" fill="#bfa87c" />
+                <polygon points="334,218 378,196 378,216 334,238" fill="#cdb488" />
+                <polygon points="338,182 354,190 354,202 338,194" fill="#455a64" />
+                <polygon points="338,182 346,176 362,184 354,190" fill="#607d8b" />
+              </g>
+              <!-- Lounge: karpet + sofa -->
+              <g>
+                <polygon points="250,272 314,246 344,260 280,288" fill="rgba(243,201,120,.45)" />
+                <polygon points="262,258 308,236 308,222 262,244" fill="#679e90" />
+                <polygon points="262,258 308,236 324,246 278,268" fill="#7fb3a6" />
+                <polygon points="308,236 324,246 324,260 308,250" fill="#5c8f83" />
+                <polygon points="262,258 278,268 278,278 262,268" fill="#5c8f83" />
+                <polygon points="288,256 306,248 313,252 295,260" fill="#c98f4e" />
+              </g>
+              <!-- Tanaman -->
+              <g>
+                <polygon points="30,240 48,240 44,256 34,256" fill="#b5651d" />
+                <circle cx="28" cy="228" r="8" fill="#5da271" />
+                <circle cx="48" cy="226" r="9" fill="#4c8a5f" />
+                <circle cx="38" cy="214" r="10" fill="#6db383" />
+              </g>
+              <g>
+                <polygon points="308,248 324,248 321,262 311,262" fill="#b5651d" />
+                <circle cx="306" cy="238" r="7" fill="#5da271" />
+                <circle cx="324" cy="236" r="7.5" fill="#4c8a5f" />
+                <circle cx="315" cy="226" r="8" fill="#6db383" />
+              </g>
+              <!-- Meja kubikel agent (diisi dari state aplikasi) -->
+              <g id="svgDesks"></g>
+            </svg>
           </div>
-          <div class="floor-label">Denah kantor · meja para agent</div>
-          <div class="floor" id="agentList"></div>
+          <div class="stats-bar" role="group" aria-label="Statistik kantor sesi ini">
+            <div class="sb"><b id="statWaiting">0</b><span>Menunggu arahan</span></div>
+            <div class="sb"><b id="statWorking">0</b><span>Sedang bekerja</span></div>
+            <div class="sb"><b id="statDone">0</b><span>Balasan selesai</span></div>
+          </div>
+          <div class="who-panel">
+            <div class="who-title">Who is doing what</div>
+            <div id="whoList"></div>
+          </div>
         </div>
         <div class="side-foot">
           <button class="btn primary" id="addAgentBtn" type="button">+ Tambah Agent</button>
@@ -702,6 +811,7 @@
       var chatLog = [];
       var replyMode = "mention";
       var busy = false;
+      var repliesDone = 0; /* jumlah balasan agent yang selesai sesi ini (untuk bar statistik) */
       var editingId = null;
 
       /* ================= Util ================= */
@@ -772,54 +882,100 @@
         inp.focus();
         autoGrow();
       }
-      function renderAgents() {
-        var list = $("agentList");
-        list.innerHTML = "";
+      /* ================= Panel kantor: adegan isometrik & daftar aktivitas ================= */
+      /* Slot meja kubikel di lantai SVG (urutan gambar: belakang ke depan) */
+      var SLOTS = [
+        { x: 120, y: 200 }, { x: 278, y: 214 }, { x: 178, y: 228 },
+        { x: 150, y: 250 }, { x: 236, y: 256 }, { x: 208, y: 278 }
+      ];
+      function deskSvg(a, s) {
+        var busyNow = a.active && a.status === "busy";
+        var dotCls = !a.active ? "svg-dot off" : (busyNow ? "svg-dot busy" : "svg-dot");
+        var first = a.name.split(/\s+/)[0];
+        return '<g class="svg-desk' + (!a.active ? " off" : "") + (busyNow ? " busy" : "") + '" data-desk="' + a.id + '" transform="translate(' + s.x + "," + s.y + ')" tabindex="' + (a.active ? "0" : "-1") + '" role="button" aria-label="' + (a.active ? "Panggil @" + esc(first) + " — " + esc(a.role) : esc(a.name) + " (nonaktif)") + '">' +
+          '<rect class="desk-hit" x="-38" y="-94" width="76" height="126" rx="10"></rect>' +
+          '<polygon points="-30,-2 -30,-30 0,-45 30,-30 30,-2 0,-16" fill="#90afa3" stroke="rgba(70,100,90,.35)" stroke-width="1"></polygon>' +
+          '<polygon points="0,-16 -30,-2 0,12 30,-2" fill="#e7c48f" stroke="rgba(146,106,52,.4)" stroke-width="1"></polygon>' +
+          '<polygon points="-30,-2 0,12 0,18 -30,4" fill="#d3ab6d"></polygon>' +
+          '<polygon points="0,12 30,-2 30,4 0,18" fill="#dcba82"></polygon>' +
+          '<polygon points="-20,-6 -12,-9 -9,-5 -17,-2" fill="#ffffff" opacity=".85"></polygon>' +
+          '<line x1="2" y1="-6" x2="2" y2="0" stroke="#2e3d47" stroke-width="2"></line>' +
+          '<polygon points="-7,-26 11,-18 11,-6 -7,-14" fill="#2e3d47" stroke="#16232b" stroke-width="1"></polygon>' +
+          '<polygon points="-5,-23 9,-17 9,-9 -5,-15" fill="#7fd4c1" opacity=".75"></polygon>' +
+          '<polygon points="-9,16 7,9 15,14 -1,21" fill="#56766c"></polygon>' +
+          '<polygon points="-9,16 -1,21 -1,29 -9,24" fill="#47655c"></polygon>' +
+          '<text class="svg-name" x="0" y="-84">' + esc(first) + '</text>' +
+          '<circle class="svg-ring" cx="0" cy="-62" r="17.5" fill="none" stroke="#e8862e" stroke-width="2"></circle>' +
+          '<circle cx="0" cy="-62" r="13.5" fill="' + a.color + '" stroke="#ffffff" stroke-width="2.5"></circle>' +
+          '<text class="svg-initials" x="0" y="-58">' + esc(initials(a.name)) + '</text>' +
+          '<circle class="' + dotCls + '" cx="9.5" cy="-52.5" r="4" stroke="#ffffff" stroke-width="1.5"></circle>' +
+          "</g>";
+      }
+      function renderScene() {
+        var g = $("svgDesks");
+        if (!g) return;
+        var html = "";
+        agents.slice(0, SLOTS.length).forEach(function (a, i) { html += deskSvg(a, SLOTS[i]); });
+        g.innerHTML = html;
+        g.querySelectorAll(".svg-desk").forEach(function (el) {
+          var a = agentById(parseInt(el.getAttribute("data-desk"), 10));
+          if (!a) return;
+          el.addEventListener("click", function () { if (a.active) insertMention(a); });
+          el.addEventListener("keydown", function (e) {
+            if ((e.key === "Enter" || e.key === " ") && a.active) { e.preventDefault(); insertMention(a); }
+          });
+        });
+      }
+      function renderWho() {
+        var list = $("whoList");
+        if (!list) return;
+        var html = '<div class="who-row">' +
+          '<div class="avatar" style="background:var(--bubble-me)" aria-hidden="true">L<span class="dot"></span></div>' +
+          '<div class="who-meta"><div class="who-name">Anda — Leader</div>' +
+          '<div class="who-status"><span class="lamp"></span>Online · di kantor</div>' +
+          '<div class="who-task">Memimpin desk dari ruang kaca</div></div>' +
+          '<div class="who-side"><span class="badge api">Leader</span></div></div>';
         agents.forEach(function (a) {
-          var card = document.createElement("div");
           var busyNow = a.active && a.status === "busy";
-          card.className = "desk" + (!a.active ? " off" : "") + (busyNow ? " busy" : "");
-          card.setAttribute("role", "button");
-          card.setAttribute("tabindex", "0");
-          card.title = "Klik untuk memanggil @" + a.name.split(/\s+/)[0] + " di ruang obrolan";
           var dotCls = !a.active ? "dot off" : (busyNow ? "dot busy" : "dot");
           var lampCls = !a.active ? "lamp off" : (busyNow ? "lamp busy" : "lamp");
-          var statusTxt = !a.active ? "Nonaktif" : (busyNow ? (a.activity || "Sedang bekerja…") : "Siap di meja");
+          var statusTxt = !a.active ? "Nonaktif" : (busyNow ? (a.activity || "Sedang bekerja…") : "Siap di meja · menunggu arahan");
           var badge = a.apiKey
             ? '<span class="badge api">API key terisi</span>'
             : '<span class="badge sim">Mode simulasi</span>';
-          card.innerHTML =
-            '<div class="desk-head"><div class="avatar" style="background:' + a.color + '">' + esc(initials(a.name)) +
-              '<span class="' + dotCls + '"></span></div>' +
-            '<div class="dmeta"><div class="nm">' + esc(a.name) + '</div>' +
-            '<div class="rl">' + esc(a.role) + '</div></div></div>' +
-            '<div class="desk-status"><span class="' + lampCls + '"></span>' + esc(statusTxt) + '</div>' +
-            '<div class="desk-task">' + esc(a.task || "Menunggu arahan Leader") + '</div>' +
-            '<div class="desk-foot"><span class="desk-model mono">' + esc(a.model) + '</span>' + badge +
-            '<button class="btn small" type="button" data-edit="' + a.id + '">Atur</button></div>';
-          card.addEventListener("click", function (e) {
-            if (e.target.closest("button")) return;
-            if (a.active) insertMention(a);
-          });
-          card.addEventListener("keydown", function (e) {
-            if ((e.key === "Enter" || e.key === " ") && !e.target.closest("button")) {
-              e.preventDefault();
-              if (a.active) insertMention(a);
-            }
-          });
-          list.appendChild(card);
+          html += '<div class="who-row' + (a.active ? " clickable" : "") + '" data-who="' + a.id + '">' +
+            '<div class="avatar" style="background:' + a.color + '">' + esc(initials(a.name)) + '<span class="' + dotCls + '"></span></div>' +
+            '<div class="who-meta"><div class="who-name">' + esc(a.name) + ' <span class="who-role">· ' + esc(a.role) + '</span></div>' +
+            '<div class="who-status"><span class="' + lampCls + '"></span>' + esc(statusTxt) + '</div>' +
+            '<div class="who-task">' + esc(a.task || "Menunggu arahan Leader") + '</div>' +
+            '<div class="who-task mono">' + esc(a.model) + '</div></div>' +
+            '<div class="who-side">' + badge + '<button class="btn small" type="button" data-edit="' + a.id + '">Atur</button></div></div>';
         });
+        list.innerHTML = html;
         list.querySelectorAll("[data-edit]").forEach(function (b) {
           b.addEventListener("click", function () {
             if (isDrawerMode()) closeSidebar();
             openEditor(parseInt(b.getAttribute("data-edit"), 10));
           });
         });
+        list.querySelectorAll(".who-row.clickable").forEach(function (row) {
+          row.addEventListener("click", function (e) {
+            if (e.target.closest("button")) return;
+            var a = agentById(parseInt(row.getAttribute("data-who"), 10));
+            if (a && a.active) insertMention(a);
+          });
+        });
+      }
+      function renderAgents() {
+        renderScene();
+        renderWho();
         var withKey = agents.filter(function (a) { return !!a.apiKey; }).length;
         var activeCount = agents.filter(function (a) { return a.active; }).length;
-        $("statAgents").textContent = agents.length;
-        $("statApi").textContent = withKey;
-        $("statSim").textContent = agents.length - withKey;
+        var busyCount = agents.filter(function (a) { return a.active && a.status === "busy"; }).length;
+        var waitingCount = agents.filter(function (a) { return a.active && a.status !== "busy"; }).length;
+        if ($("statWaiting")) $("statWaiting").textContent = waitingCount;
+        if ($("statWorking")) $("statWorking").textContent = busyCount;
+        if ($("statDone")) $("statDone").textContent = repliesDone;
         $("chatSub").textContent = "Kantor virtual · " + agents.length + " agent + Anda sebagai Leader · belum terhubung ke Telegram";
         $("mobileSub").textContent = activeCount + " agent aktif · Anda Leader · " + (withKey ? withKey + " pakai API" : "mode simulasi");
         renderChips();
@@ -1028,6 +1184,7 @@
             }
             hideTyping(a);
             addMessage(a.id, reply);
+            repliesDone++;
             a.task = "Selesai membalas · " + nowTime() + " — menunggu arahan berikutnya";
           } catch (err) {
             hideTyping(a);
